@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "cocos-creator": {
+      "command": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "C:\\Cocos Projects\\中文 & Space\\extensions\\cocos-mcp\\dist\\bridge-cli.js",
+        "--project",
+        "C:\\Cocos Projects\\中文 & Space"
+      ]
+    }
+  }
+}

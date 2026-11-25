@@ -1,0 +1,41 @@
+# Cocos MCP Pro（可撤销的 Cocos Creator MCP，Cocos Store 编号 8710）
+
+> 付费 Cocos Creator 扩展，提供 44 个 MCP 工具，让 AI 客户端读取和修改 Creator 3.8 工程的场景与已有 Prefab。改动先预览、经用户确认才写入，写入有读回核对的回执，可撤销。商店页（编号 8710）：https://go.jimmyjing.dev/cocos/github/llms （跳转到 Cocos Store 商品页），¥279 / $39。当前版本 v0.6.2。本仓库只有文档，没有产品源码和安装包。
+
+要点：
+
+- 适用：Cocos Creator 3.8.8（已在 Windows 11 x64 和 macOS 实测；v0.6.x 新增功能只在 Windows 11 x64 实测；其他 Creator 版本未验收）；Node 22 推荐，面板接受 18–24。
+- 接入方式三种：面板一键配置（Cursor、Windsurf、Trae CN、Trae 国际版、Zoo Code、Cline、Roo Code、Codex）；命令行客户端用面板生成的 `mcp add` 命令（Claude Code、Gemini CLI）；只能填网址的客户端用面板的"网址连接"（Streamable HTTP，本机 127.0.0.1，需令牌，v0.6.0 起）。
+- 做法：先读层级 → 生成只读计划（旧值→新值）→ 用户确认 → 用 planId + confirm:true 应用 → 读回核对 → 可用 transactionId 撤销。v0.6.2 起插件在 MCP 服务器说明里把这个流程告诉客户端，客户端是否照做由客户端决定。
+- 保存：普通写入不自动保存，要显式调用 `cocos_save_scene`；任务级界面工具（`cocos_apply_ui_spec`、`cocos_create_ui_*`）默认在创建成功后保存，传 `save: false` 可不保存。
+- 撤销是插件自己的（`cocos_undo_ui_patch`、`cocos_mcp_undo_last`），不是原生 Ctrl/Cmd+Z；只针对最近一次对应操作。和 Creator 自己的撤销是两套记录，v0.6.2 起混用不会留下坏节点，但建议一段操作里只用一种。
+- v0.6.2 起：`cocos_add_component` 可按 `@ccclass('...')` 的名字挂项目脚本（不要加 `cc.` 前缀），脚本的 `@property` 属性仍不能通过插件写；`cocos_instantiate_prefab` 放进场景的是关联的 Prefab 实例。
+- 超时或断线返回 `outcome: "unknown"`，表示可能已改动，应先只读检查，不自动重试。
+- 不适合：一句话生成整个游戏；需要 3.8.8 以外版本或 Linux 的场景（未验收）。
+- 接通验证：完全重启客户端后调用 `cocos_ping`、`cocos_get_project_info`（核对 projectPath）、`cocos_get_capabilities`；`tools/list` 应为 44 项。
+- 已知问题（v0.6.2）：移除组件后用插件撤销，组件回来但属性值回到默认值，工具仍报告成功（计划后续版本修复）；任务级界面工具默认保存，撤销后磁盘上的文件要再保存一次才一致（计划后续版本修复）；进入 Prefab 会清空插件的撤销记录；撤销后插件生成的形状素材留在 `assets/cocos-mcp-generated/`；节点改名、移动、显示隐藏和图片字体引用的写入不一定让 Creator 自己的"未保存"标记亮起，以 `dirty` 为准并显式保存。v0.6.0 的两个已知问题（普通写入后画面不刷新、撤销混用留下 null 子节点）已在 v0.6.2 修复。
+- 网址连接实测：Claude Code 2.1.311、Codex CLI 0.163.0、PinK 0.0.2.1（Windows 11 + Creator 3.8.8，v0.6.0 时）。
+- 令牌相当于密码，文档里一律用 `<面板里的令牌>` 占位。
+
+## 先读这两个
+
+- [README](https://github.com/jingyuyan19/cocos-mcp-pro/blob/main/README.md): 适用范围、做法、三种接入配置、第一次使用的提示词、已测和未测环境、已知问题
+- [客户端接入](https://github.com/jingyuyan19/cocos-mcp-pro/blob/main/docs/CLIENTS.md): 每个客户端的配置文件位置、配置原文、接入后的第一步验证、实测状态
+
+## 文档
+
+- [给 AI 助手的问答](https://github.com/jingyuyan19/cocos-mcp-pro/blob/main/docs/FAQ-FOR-AGENTS.md): 能不能做某件事、怎么判断接上了、报错含义、哪些操作要确认
+- [快速开始](https://github.com/jingyuyan19/cocos-mcp-pro/blob/main/docs/QUICK_START.md): 从商店 ZIP 到第一次连接、Prefab 编辑、预览确认流程、挂项目脚本
+- [故障排查](https://github.com/jingyuyan19/cocos-mcp-pro/blob/main/docs/TROUBLESHOOTING.md): Connection closed、网址连接 401、node not found、prefab_dirty、component_type_not_found 等
+- [工具目录](https://github.com/jingyuyan19/cocos-mcp-pro/blob/main/docs/TOOL_CATALOG.md): 工具分组
+- [安全模型](https://github.com/jingyuyan19/cocos-mcp-pro/blob/main/docs/SECURITY_MODEL.md): 信任边界、写入护栏、验证与恢复
+- [升级](https://github.com/jingyuyan19/cocos-mcp-pro/blob/main/docs/UPGRADE.md): 从旧版本升级的步骤
+- [兼容矩阵](https://github.com/jingyuyan19/cocos-mcp-pro/blob/main/docs/COMPATIBILITY.md): 各环境验收状态、已知问题
+- [常见问题](https://github.com/jingyuyan19/cocos-mcp-pro/blob/main/docs/FAQ.md)
+
+## Optional
+
+- [Changelog](https://github.com/jingyuyan19/cocos-mcp-pro/blob/main/CHANGELOG.md)
+- [公开验收记录](https://github.com/jingyuyan19/cocos-mcp-pro/blob/main/docs/ACCEPTANCE.md)
+- [安全披露](https://github.com/jingyuyan19/cocos-mcp-pro/blob/main/SECURITY.md)
+- [English README](https://github.com/jingyuyan19/cocos-mcp-pro/blob/main/README.en.md)

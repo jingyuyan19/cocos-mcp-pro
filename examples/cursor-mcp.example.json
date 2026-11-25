@@ -1,8 +1,12 @@
 {
   "mcpServers": {
     "cocos-creator": {
-      "command": "/path/to/your-cocos-project/temp/.cocos-mcp-launcher.sh",
-      "args": []
+      "command": "/absolute/path/to/node",
+      "args": [
+        "/absolute/path/to/your-cocos-project/extensions/cocos-mcp/dist/bridge-cli.js",
+        "--project",
+        "/absolute/path/to/your-cocos-project"
+      ]
     }
   }
 }
