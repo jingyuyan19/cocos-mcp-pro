@@ -8,6 +8,8 @@ Cocos Store 编号 8710。让 Cursor、Claude Code、Codex、Trae 等 AI 客户�
 
 > 当前版本 v0.6.2。本仓库只放文档、配置示例和验收记录，不含产品源码和 ZIP。给 AI 助手的索引在 [llms.txt](./llms.txt)。
 
+演示视频（约 73 秒，Creator 3.8.8 实录，原速，只剪去等待；旁白为 AI 合成）：[让 AI 改 Cocos 场景：先看计划再写入，改坏了一键整批退回](https://www.bilibili.com/video/BV1qD1xzPEPB)
+
 ## 适合谁
 
 - 已经在用支持 MCP 的 AI 客户端，想让它改**已有**的 Creator 工程（改弹窗字号、调节点尺寸、编辑 Prefab、给节点挂项目脚本），而不是从零生成。

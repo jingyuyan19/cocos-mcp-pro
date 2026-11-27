@@ -8,6 +8,8 @@ Cocos Store item no. 8710 (可撤销, undoable). It lets AI clients such as Curs
 
 > Current version: v0.6.2. This repository holds documentation, config examples and acceptance records only. It does not contain the product source or the ZIP. An index for AI assistants is in [llms.txt](./llms.txt). The main README is in Chinese; this page is a faithful summary.
 
+Demo video (about 73 s, real run in Creator 3.8.8 at real speed with only waiting time cut; AI-generated Chinese narration): [AI edits a Cocos scene: plan first, apply on confirmation, roll back the whole batch](https://www.bilibili.com/video/BV1qD1xzPEPB)
+
 ## Who it is for
 
 - You already use an MCP-capable AI client and want it to change an **existing** Creator project (resize text in a popup, adjust node sizes, edit a prefab, attach a project script to a node), not generate one from scratch.
